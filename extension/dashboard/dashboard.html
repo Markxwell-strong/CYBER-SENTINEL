@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER-SENTINEL | Security Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>CYBER-SENTINEL</h2>
+            <p>SECURITY COMMAND CENTER</p>
+        </div>
+
+        <nav>
+            <a href="#overview" class="active">Overview</a>
+            <a href="#threats">Threat Intelligence</a>
+            <a href="#activity">Activity Logs</a>
+            <a href="#system">System Status</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>VERSION 1.0.0</p>
+            <p>HYBRID AI SECURITY</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Real-time browser security monitoring</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span id="dashboardStatus">Initializing...</span>
+            </div>
+        </header>
+
+        <section id="overview" class="overview">
+
+            <div class="stat-card">
+                <p>Threats Detected</p>
+                <h2 id="totalThreats">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Scans Completed</p>
+                <h2 id="totalScans">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Protection Status</p>
+                <h2 id="protectionState">Active</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Websites Analyzed</p>
+                <h2 id="websitesAnalyzed">0</h2>
+            </div>
+
+        </section>
+
+        <section class="overview">
+
+            <div class="stat-card">
+                <p>Privacy Scans</p>
+                <h2 id="privacyScans">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>WebShield Scans</p>
+                <h2 id="webShieldScans">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Recon Scans</p>
+                <h2 id="reconScans">0</h2>
+            </div>
+
+        </section>
+
+        <section id="threats" class="panel">
+            <h2>Threat Intelligence</h2>
+            <div id="threatContainer">
+                <p>No threat reports available.</p>
+            </div>
+        </section>
+
+        <section id="activity" class="panel">
+            <h2>Security Activity</h2>
+            <div id="activityContainer">
+                <p>Waiting for security events...</p>
+            </div>
+        </section>
+
+        <section id="system" class="panel">
+            <h2>Security Modules</h2>
+
+            <div class="module-list">
+                <div>Phishing Detection <span id="phishingStatus">READY</span></div>
+                <div>Privacy Sentinel <span id="privacyStatus">READY</span></div>
+                <div>WebShield <span id="webShieldStatus">READY</span></div>
+                <div>CyberRecon <span id="reconStatus">READY</span></div>
+                <div>AI Analysis <span id="aiStatus">DEVELOPMENT</span></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

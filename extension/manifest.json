@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "CTBER-SENTINEL",
+    "version": "1.0.0",
+    "description": "AI-powered browser cybersecurity and threat detetion extention",
+    "permissions":[
+        "storage",
+        "tabs",
+        "webNavigation",
+        "alarms"
+    ],
+    "host_permissions":[
+        "<all_urls>"
+    ],
+    "background":{
+        "service_worker": "background/service_worker.js"
+        "type": "module"
+    },
+    "content_scripts":[
+        {
+            "matches":["http://*/*","https://*/*"],
+            "js":["content/scanner.js"],
+            "run_at":"document_idle"
+        }
+    ],
+    "action":{
+        "default_popup": "popup/popout.html",
+        "default_title":"CYBER-SENTINEL"
+    },
+    "options_page":"dashboard/dashboard.htm"
+}
