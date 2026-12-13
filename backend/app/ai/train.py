@@ -1,4 +1,6 @@
 
+import json
+from datetime import datetime, timezone
 import joblib
 from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -34,7 +36,10 @@ print(f"Phishing: {category_counts['phishing']}")
 
 model = Pipeline([
     ("vectorizer", TfidfVectorizer(analyzer="char", ngram_range=(3, 5))),
-    ("classifier", LogisticRegression(max_iter=1000))
+    ("classifier", LogisticRegression(
+        max_iter=1000,
+        class_weight="balanced"
+        ))
 ])
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -57,5 +62,17 @@ print(classification_report(y_test, predictions))
 model.fit(urls, labels)
 
 joblib.dump(model, MODEL_PATH)
+
+metadata = {
+    "version": "1.0.0",
+    "trained_at": datetime.now(timezone.utc).isoformat(),
+    "dataset_size": len(TRAINING_DATA),
+    "legitimate_samples": category_counts["legitimate"],
+    "phishing_samples": category_counts["phishing"],
+    "algorithm": "TF-IDF + Logistic Regression"
+}
+
+with open(BASE_DIR / "model_metadata.json", "w") as file:
+    json.dump(metadata, file, indent=4)
 
 print(f"AI Model trained and saved to {MODEL_PATH}")
