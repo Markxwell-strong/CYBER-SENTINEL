@@ -44,12 +44,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 "reconScans",
                 "threatHistory",
                 "recentScans",
+                "aiHistory",
+                "aiScans",
                 "privacyHistory",
                 "webShieldHistory",
                 "reconHistory"
             ],
             data => {
                 const privacyCount = document.getElementById("privacyScans");
+                const aiCount = document.getElementById("aiScans");
+                if (aiCount) aiCount.textContent = data.aiScans ?? 0;
                 const shieldCount = document.getElementById("webShieldScans");
                 const reconCount = document.getElementById("reconScans");
 
@@ -89,6 +93,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 activityContainer.innerHTML = "";
 
                 const allActivities = [
+                    ...(data.aiHistory || []).map(item => ({
+                        type: "AI Phishing Analysis",
+                        url: item.url,
+                        date: item.analyzedAt
+                    })),
                     ...activities.map(item => ({
                         type: "Website Scan",
                         url: item.url,

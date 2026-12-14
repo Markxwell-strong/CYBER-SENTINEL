@@ -15,4 +15,4 @@ logging.basicConfig(
     ]
 )
 
-logger = logging.getLogger(CYBER-SENTINEL)
+logger = logging.getLogger("CYBER-SENTINEL")

@@ -1,0 +1,8 @@
+{
+    "version": "1.0.0",
+    "trained_at": "2026-12-14T13:59:02.762845+00:00",
+    "dataset_size": 95,
+    "legitimate_samples": 64,
+    "phishing_samples": 31,
+    "algorithm": "TF-IDF + Logistic Regression"
+}

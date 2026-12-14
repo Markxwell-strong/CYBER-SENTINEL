@@ -1,5 +1,5 @@
-
 import PhishingDetector from "../modules/phishing.js";
+import analyzeWithAI from "../modules/ai.js"
 
 chrome.runtime.onInstalled.addListener(() => {
     chrome.storage.local.get(
@@ -187,16 +187,51 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 async function analyzeWebsite(url) {
     const result = PhishingDetector.checkURL(url);
 
-    return result.findings.map(message => ({
-        module: "Phishing Detection",
+    const findings = result.findings.map(message => ({
+        module: "Phishing Detction",
         severity:
             message.includes("internationalized") ||
             message.includes("credentials") ||
-            message === "Invalid URL"
+            message === "Ivalid URL"
                 ? "high"
                 : "medium",
         message
     }));
+
+    try {
+        const aiResult = await analyzeWithAI(url);
+
+        const data = await chrome.storage.local.get([
+            "aiScans",
+            "aiHistory"
+        ]);
+
+        const aiHisory = data.aiHistory || [];
+
+        aiHisory.unshift({\
+            url,
+            prediction: aiResult.prediction,
+            confidence: aiResult.confidence,
+            isPhishing: aiResult.is_phishing,
+            analyzedAt: new Date().tolSOString()
+        });
+
+        await chrome.storage.local.set({
+            aiScans: (data.aiScans || 0) + 1,
+            aiHisory: aiHisory.slice(0,100)
+        });
+
+        if (aiResult.is_phishing) {
+            findings.push({
+                module: "AI Phishing Detection",
+                severity: "high",
+                message: 'AI classified this website as phishing ($(aiResult.confidence)% confidence)'
+            });
+        }
+    } catch (error) {
+        console.error("AI analysis unavailable:", error):
+    }
+    return findings;
 }
 
 async function processThreatScan(url) {

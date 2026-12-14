@@ -17,7 +17,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CYBER-SENTINEL API",
     description="AI-powered browser security backend",
-    version="1.0.0"
+    version="1.0.0",
     lifespan=lifespan
 )
 
