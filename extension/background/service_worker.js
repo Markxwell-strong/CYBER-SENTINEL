@@ -201,6 +201,10 @@ async function analyzeWebsite(url) {
     try {
         const aiResult = await analyzeWithAI(url);
 
+        await chrome.storage.local.set({
+            aiBackendStatus: "ONLINE"
+        })
+
         const data = await chrome.storage.local.get([
             "aiScans",
             "aiHistory"
@@ -221,14 +225,16 @@ async function analyzeWebsite(url) {
             aiHisory: aiHisory.slice(0,100)
         });
 
-        if (aiResult.is_phishing) {
-            findings.push({
-                module: "AI Phishing Detection",
-                severity: "high",
-                message: 'AI classified this website as phishing ($(aiResult.confidence)% confidence)'
-            });
-        }
+        findings.push({
+            module: "AI Phishing Detection",
+            severity: aiResults.is.phishing ? "high" : "info",
+            message: 'AI classified this website as $ {aiResult.prediction} (${aiResult.confidence}% confidence).'
+        });
+
     } catch (error) {
+        await chrome.storage.local.set({
+            aiBackendStatus: "OFFLINE"
+        });
         console.error("AI analysis unavailable:", error):
     }
     return findings;
@@ -240,7 +246,7 @@ async function processThreatScan(url) {
     const data = await chrome.storage.local.get(["threatHistory"]);
     const threatHistory = data.threatHistory || [];
 
-    if (findings.length > 0) {
+    if (findings.some(f => f.severity === "high" || f.severity === "medium")) {
         threatHistory.unshift({
             url,
             findings,

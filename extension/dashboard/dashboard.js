@@ -55,6 +55,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 const aiCount = document.getElementById("aiScans");
                 if (aiCount) aiCount.textContent = data.aiScans ?? 0;
                 const shieldCount = document.getElementById("webShieldScans");
+
+                const aiStatus = document.getElementById("aiStatus");
+
+                if(aiStatus) {
+                    aiStatus.textContext = data.aiScans > 0 ? "ACTIVE" : "WAITING":
+                }
+
                 const reconCount = document.getElementById("reconScans");
 
                 if (privacyCount) privacyCount.textContent = data.privacyScans ?? 0;
@@ -94,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const allActivities = [
                     ...(data.aiHistory || []).map(item => ({
-                        type: "AI Phishing Analysis",
+                        type: 'AI Analyis: ${item.prediction} (${item.confidence}%)',
                         url: item.url,
                         date: item.analyzedAt
                     })),
