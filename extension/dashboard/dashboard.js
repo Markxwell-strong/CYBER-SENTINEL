@@ -48,7 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 "aiScans",
                 "privacyHistory",
                 "webShieldHistory",
-                "reconHistory"
+                "reconHistory",
+                "aiBackendStatus"
             ],
             data => {
                 const privacyCount = document.getElementById("privacyScans");
@@ -59,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const aiStatus = document.getElementById("aiStatus");
 
                 if(aiStatus) {
-                    aiStatus.textContext = data.aiScans > 0 ? "ACTIVE" : "WAITING":
+                    aiStatus.textContent = data.aiBackendStatus || "WAITING"
                 }
 
                 const reconCount = document.getElementById("reconScans");

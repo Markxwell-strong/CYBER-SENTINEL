@@ -1,108 +1,182 @@
-*{
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    width: 350px;
-    min-height: 420px;
+    width: 380px;
+    min-height: 520px;
     background: #080d18;
-    color: #e6f1ff;
-    font-family: Arial, sans-serif;
+    color: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.container {
+.popup-container {
     padding: 22px;
 }
 
-header h1 {
-    font-size: 21px;
-    letter-spacing: 2px;
-    color: #00e5ff;
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #1e293b;
 }
 
-header p {
+.header h1 {
+    font-size: 19px;
+    letter-spacing: 1px;
+    color: #38bdf8;
+}
+
+.header p {
+    margin-top: 5px;
+    color: #64748b;
     font-size: 11px;
-    color: #8294aa;
-    margin-top: 7px;
 }
 
-.protection {
+#protectionStatus {
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#protectionStatus.active {
+    color: #4ade80;
+    background: #052e20;
+}
+
+#protectionStatus.disabled {
+    color: #f87171;
+    background: #450a0a;
+}
+
+.backend-status {
     display: flex;
     align-items: center;
-    gap: 14px;
-    background: #101b2c;
-    border: 1px solid #17364a;
-    border-radius: 10px;
-    padding: 17px;
-    margin-bottom: 20px;
-}
-
-.status-indicator{
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #00e676;
-    box-shadow: 0 0 12px #00e676;
-}
-
-.protection h2 {
-    front-size: 14px;
-}
-
-.protection p {
-    color: #00e676;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.statistics {
-    display: grid;
-    grid-template-columns: 1rf 1rf;
     gap: 12px;
-    margin-bottom: 25px;
+    margin: 20px 0;
+    padding: 14px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #facc15;
+    box-shadow: 0 0 10px #facc15;
+}
+
+.status-indicator.online {
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+}
+
+.status-indicator.offline {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+}
+
+.backend-status strong {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.backend-status p {
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
 .stat {
-    background: #101b2c;
-    border: 1px solid #1b3046;
-    border-radius: 10px;
-    padding: 18px 10px;
-    text-align: center;
-}
-
-.stat h3 {
-    font-size: 25px;
-    color: #00e5ff;
-    margin-bottom: 7px;
+    padding: 14px 10px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
 }
 
 .stat p {
-    font-size: 11px;
-    color: #8294aa;
+    min-height: 28px;
+    color: #94a3b8;
+    font-size: 10px;
 }
 
-button{
+.stat h2 {
+    margin-top: 8px;
+    color: #38bdf8;
+    font-size: 24px;
+}
+
+.protection {
+    margin-top: 24px;
+}
+
+.protection h3 {
+    margin-bottom: 12px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.protection div {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid #1e293b;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.protection span {
+    color: #4ade80;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#aiModuleStatus {
+    color: #facc15;
+}
+
+#dashboardButton {
     width: 100%;
+    margin-top: 24px;
     padding: 13px;
     border: none;
-    border-radius: 7px;
-    background: #00cfe8;
-    color: #07111c;
+    border-radius: 6px;
+    background: #0284c7;
+    color: white;
+    font-size: 11px;
     font-weight: bold;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background 0.2s ease;
 }
 
-button:hover {
-    background: #00d9ff;
-    box-shadow: 0 0 15px #00e5ff55;
+#dashboardButton:hover {
+    background: #0369a1;
 }
 
 footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #1e293b;
     text-align: center;
-    margin-top: 25px;
-    color: #52647a;
-    font-size: 10px;
+}
+
+footer p {
+    margin: 4px 0;
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 1px;
 }

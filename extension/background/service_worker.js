@@ -1,7 +1,30 @@
+
 import PhishingDetector from "../modules/phishing.js";
-import analyzeWithAI from "../modules/ai.js"
+import analyzeWithAI, { checkAIBackend } from "../modules/ai.js";
+
+async function updateAIBackendStatus() {
+    const isOnline = await checkAIBackend();
+
+    await chrome.storage.local.set({
+        aiBackendStatus: isOnline ? "ONLINE" : "OFFLINE"
+    });
+}
+
+function setupBackendMonitor() {
+    updateAIBackendStatus();
+
+    chrome.alarms.create("AI_BACKEND_CHECK", {
+        periodInMinutes: 1
+    });
+}
+
+setupBackendMonitor();
+
+chrome.runtime.onStartup.addListener(setupBackendMonitor);
 
 chrome.runtime.onInstalled.addListener(() => {
+    setupBackendMonitor();
+
     chrome.storage.local.get(
         [
             "protectionEnabled",
@@ -22,6 +45,12 @@ chrome.runtime.onInstalled.addListener(() => {
             });
         }
     );
+});
+
+chrome.alarms.onAlarm.addListener(alarm => {
+    if (alarm.name === "AI_BACKEND_CHECK") {
+        updateAIBackendStatus();
+    }
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
@@ -188,11 +217,11 @@ async function analyzeWebsite(url) {
     const result = PhishingDetector.checkURL(url);
 
     const findings = result.findings.map(message => ({
-        module: "Phishing Detction",
+        module: "Phishing Detection",
         severity:
             message.includes("internationalized") ||
             message.includes("credentials") ||
-            message === "Ivalid URL"
+            message === "Invalid URL"
                 ? "high"
                 : "medium",
         message
@@ -203,40 +232,42 @@ async function analyzeWebsite(url) {
 
         await chrome.storage.local.set({
             aiBackendStatus: "ONLINE"
-        })
+        });
 
         const data = await chrome.storage.local.get([
             "aiScans",
             "aiHistory"
         ]);
 
-        const aiHisory = data.aiHistory || [];
+        const aiHistory = data.aiHistory || [];
 
-        aiHisory.unshift({\
+        aiHistory.unshift({
             url,
             prediction: aiResult.prediction,
             confidence: aiResult.confidence,
             isPhishing: aiResult.is_phishing,
-            analyzedAt: new Date().tolSOString()
+            analyzedAt: new Date().toISOString()
         });
 
         await chrome.storage.local.set({
             aiScans: (data.aiScans || 0) + 1,
-            aiHisory: aiHisory.slice(0,100)
+            aiHistory: aiHistory.slice(0, 100)
         });
 
         findings.push({
             module: "AI Phishing Detection",
-            severity: aiResults.is.phishing ? "high" : "info",
-            message: 'AI classified this website as $ {aiResult.prediction} (${aiResult.confidence}% confidence).'
+            severity: aiResult.is_phishing ? "high" : "info",
+            message: `AI classified this website as ${aiResult.prediction} (${aiResult.confidence}% confidence).`
         });
 
     } catch (error) {
         await chrome.storage.local.set({
             aiBackendStatus: "OFFLINE"
         });
-        console.error("AI analysis unavailable:", error):
+
+        console.error("AI analysis unavailable:", error);
     }
+
     return findings;
 }
 
@@ -246,7 +277,9 @@ async function processThreatScan(url) {
     const data = await chrome.storage.local.get(["threatHistory"]);
     const threatHistory = data.threatHistory || [];
 
-    if (findings.some(f => f.severity === "high" || f.severity === "medium")) {
+    if (findings.some(f =>
+        f.severity === "high" || f.severity === "medium"
+    )) {
         threatHistory.unshift({
             url,
             findings,

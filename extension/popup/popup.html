@@ -1,12 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset= "UTF-8">
-        <meta name="viewpoint" content="width=device-width,initial-scale=1.0"
-        <title>CYBER SENTINEL</title>
-        <link rel="stylesheet" href="popup.css">
-    </head>
-    
-    <body>
-        <div class="container"
-        <header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER-SENTINEL</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header class="header">
+            <div>
+                <h1>CYBER-SENTINEL</h1>
+                <p>Browser Security System</p>
+            </div>
+            <span id="protectionStatus">ACTIVE</span>
+        </header>
+
+        <section class="backend-status">
+            <span class="status-indicator" id="backendIndicator"></span>
+            <div>
+                <strong>AI BACKEND</strong>
+                <p id="backendStatus">Checking connection...</p>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <p>Threats Detected</p>
+                <h2 id="threatsDetected">0</h2>
+            </div>
+            <div class="stat">
+                <p>Scans Completed</p>
+                <h2 id="scansCompleted">0</h2>
+            </div>
+            <div class="stat">
+                <p>AI Analyses</p>
+                <h2 id="aiScans">0</h2>
+            </div>
+        </section>
+
+        <section class="protection">
+            <h3>Protection Modules</h3>
+            <div>Phishing Detection <span>READY</span></div>
+            <div>Privacy Sentinel <span>READY</span></div>
+            <div>WebShield <span>READY</span></div>
+            <div>CyberRecon <span>READY</span></div>
+            <div>AI Analysis <span id="aiModuleStatus">WAITING</span></div>
+        </section>
+
+        <button id="dashboardButton">OPEN SECURITY DASHBOARD</button>
+
+        <footer>
+            <p>CYBER-SENTINEL v1.0.0</p>
+            <p>HYBRID AI SECURITY</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

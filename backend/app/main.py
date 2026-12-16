@@ -21,6 +21,14 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "online",
+        "service": "CYBER-SENTINEL API",
+        "version": "1.0.0"
+    }
+
 validate_config()
 
 app.state.limiter = limiter
